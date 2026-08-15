@@ -25,6 +25,8 @@ export const AuthSubmitButton = ({
   return (
     <Button
       type="submit"
+      data-testid="auth-submit"
+      data-mode={mode}
       disabled={isLoading} // native button disable
       className={`
         w-full h-12 rounded-md font-semibold shadow-lg

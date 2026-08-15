@@ -43,6 +43,7 @@ export const AuthFields = ({
         return (
           <div
             key={field.name}
+            data-testid={`auth-field-${field.name}`}
             className="grid gap-2 animate-in fade-in-0 slide-in-from-left-2"
             style={{ animationDelay: `${idx * 100}ms` }} // Staggered animation delay
           >
