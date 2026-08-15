@@ -91,7 +91,12 @@ export const AuthForm = ({ mode: initialMode = "login" }: AuthFormProps) => {
               <p className="text-sm text-gray-500 dark:text-gray-400">
                 Enter your email address and we'll send you a link to reset your password.
               </p>
-              <form onSubmit={handleSubmit} className="grid gap-4">
+              <form
+                onSubmit={handleSubmit}
+                data-testid="auth-form"
+                data-mode="forgot"
+                className="grid gap-4"
+              >
                 <div className="grid gap-1.5">
                   <label htmlFor="forgot-email" className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     Email Address
@@ -127,7 +132,12 @@ export const AuthForm = ({ mode: initialMode = "login" }: AuthFormProps) => {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="grid gap-6">
+            <form
+              onSubmit={handleSubmit}
+              data-testid="auth-form"
+              data-mode={mode}
+              className="grid gap-6"
+            >
               <AuthFields
                 mode={mode}
                 formData={formData}

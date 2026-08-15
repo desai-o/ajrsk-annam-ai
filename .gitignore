@@ -45,3 +45,14 @@ backend_routes.txt
 endpoints.txt
 .clinerules/
 
+# Playwright E2E (see /frontend/tests/e2e)
+/frontend/playwright-report/
+/frontend/blob-report/
+/frontend/test-results/
+/frontend/playwright/.cache/
+/frontend/tests/e2e/.env.e2e
+/frontend/tests/e2e/.env.e2e.local
+
+# Playwright Docker
+.playwright/
+

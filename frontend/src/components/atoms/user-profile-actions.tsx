@@ -94,7 +94,12 @@ export function UserDropdown({ user, onLogout }: UserDropdownProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="relative h-9 w-9 rounded-full">
+        <Button
+          variant="ghost"
+          data-testid="user-menu-trigger"
+          aria-label="Open user menu"
+          className="relative h-9 w-9 rounded-full"
+        >
           <Avatar className="h-9 w-9">
             <AvatarImage
               src={user.avatar || "/placeholder.svg"}
@@ -147,6 +152,7 @@ export function UserDropdown({ user, onLogout }: UserDropdownProps) {
           userWithRole?.role === "auditor") && (
           <DropdownMenuItem
             onClick={handleViewAudit}
+            data-testid="user-menu-audit"
             className="text-foreground focus:text-foreground cursor-pointer mb-2 relative"
           >
             <CheckCheck className="mr-2 h-4 w-4" />
@@ -192,6 +198,7 @@ export function UserDropdown({ user, onLogout }: UserDropdownProps) {
           <AlertDialogTrigger asChild>
             <DropdownMenuItem
               onSelect={(e) => e.preventDefault()}
+              data-testid="user-menu-logout"
               className="text-red-600 focus:text-red-600 cursor-pointer"
             >
               <LogOut className="mr-2 h-4 w-4" />
@@ -215,6 +222,7 @@ export function UserDropdown({ user, onLogout }: UserDropdownProps) {
 
               <AlertDialogAction
                 onClick={handleLogout}
+                data-testid="logout-confirm"
                 className="bg-red-600 hover:bg-red-700"
               >
                 Logout
